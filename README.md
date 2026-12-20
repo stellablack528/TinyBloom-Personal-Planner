@@ -39,7 +39,9 @@ TinyBloom 会记录每天的专注时长，并通过日历颜色深浅展示投�
 
 ## 最新测试版下载
 
-当前 Android 移动端与 Windows 桌面端统一为 **v0.4.1 Beta 1**。双端都更新了月度专注汇总、可调专注时长和花园昼夜背景。Windows 版另加入后台专注提醒、托盘、全局唤回快捷键，以及自定义提示音。
+当前 Android 移动端与 Windows 桌面端统一为 **v0.4.1 Beta 2**。双端的长期任务现在可以手输目标日期，也可以从日历选择。Windows 版修复了应用在前台时的专注结束提示音。
+
+[查看本版更新说明](docs/releases/v0.4.1-beta.2.md)
 
 > 这是 Pre-release，适合愿意帮助测试和反馈问题的用户。升级前建议先在“设置 → 数据”中导出一份 JSON 备份。
 
@@ -58,16 +60,16 @@ TinyBloom 会记录每天的专注时长，并通过日历颜色深浅展示投�
 
 普通用户不需要下载源码：直接点击下面的 APK，下载完成后打开文件并按手机提示安装即可。
 
-- 📱 [下载 Android v0.4.1 Beta 1 APK](https://github.com/stellablack528/TinyBloom-Personal-Planner/releases/download/v0.4.1-beta.1/TinyBloom-Mobile-v0.4.1-beta.1-Android-arm64.apk)
-- 🔐 [下载 SHA-256 校验文件](https://github.com/stellablack528/TinyBloom-Personal-Planner/releases/download/v0.4.1-beta.1/TinyBloom-v0.4.1-beta.1-SHA256SUMS.txt)
+- 📱 [下载 Android v0.4.1 Beta 2 APK](https://github.com/stellablack528/TinyBloom-Personal-Planner/releases/download/v0.4.1-beta.2/TinyBloom-Mobile-v0.4.1-beta.2-Android-arm64.apk)
+- 🔐 [下载 SHA-256 校验文件](https://github.com/stellablack528/TinyBloom-Personal-Planner/releases/download/v0.4.1-beta.2/TinyBloom-v0.4.1-beta.2-SHA256SUMS.txt)
 
 适用于 **Android 9 及以上的 ARM64 手机**，并针对 OriginOS 6 与 Android 16 KiB 内存页要求进行构建检查。系统可能提示“未知来源应用”，请只从本项目 GitHub Release 下载。v0.3.1 及以后的版本使用同一长期发布证书，可以直接覆盖升级；更早的 v0.3.0 测试包需要先备份数据并卸载。
 
 ### 🖥️ Windows 桌面端（试运行）
 
-- 👉 [推荐：下载 v0.4.1 Beta 1 安装程序](https://github.com/stellablack528/TinyBloom-Personal-Planner/releases/download/v0.4.1-beta.1/TinyBloom-Desktop-v0.4.1-beta.1-Windows-x64-Setup.exe)
-- 📦 [下载 v0.4.1 Beta 1 便携版 ZIP](https://github.com/stellablack528/TinyBloom-Personal-Planner/releases/download/v0.4.1-beta.1/TinyBloom-Desktop-v0.4.1-beta.1-windows-x64.zip)
-- 🔐 [下载 SHA-256 校验文件](https://github.com/stellablack528/TinyBloom-Personal-Planner/releases/download/v0.4.1-beta.1/TinyBloom-v0.4.1-beta.1-SHA256SUMS.txt)
+- 👉 [推荐：下载 v0.4.1 Beta 2 安装程序](https://github.com/stellablack528/TinyBloom-Personal-Planner/releases/download/v0.4.1-beta.2/TinyBloom-Desktop-v0.4.1-beta.2-Windows-x64-Setup.exe)
+- 📦 [下载 v0.4.1 Beta 2 便携版 ZIP](https://github.com/stellablack528/TinyBloom-Personal-Planner/releases/download/v0.4.1-beta.2/TinyBloom-Desktop-v0.4.1-beta.2-windows-x64.zip)
+- 🔐 [下载 SHA-256 校验文件](https://github.com/stellablack528/TinyBloom-Personal-Planner/releases/download/v0.4.1-beta.2/TinyBloom-v0.4.1-beta.2-SHA256SUMS.txt)
 - 🇨🇳 [Gitee 历史版本](https://gitee.com/stella-green/TinyBloom/releases)
 
 安装版可以创建开始菜单和桌面快捷方式，并支持从 Windows 设置中卸载。便携版必须完整解压后再运行 `TinyBloom.exe`，不能只单独复制 EXE。
@@ -80,7 +82,7 @@ TinyBloom 会记录每天的专注时长，并通过日历颜色深浅展示投�
 
 ## 📱 移动端第一版（试运行）
 
-移动端与桌面端共享同一套 C++ 业务逻辑、SQLite 数据结构和 `schemaVersion: 3` JSON 备份格式。当前移动端版本为 `0.4.1-beta.1`。目前已经完成：
+移动端与桌面端共享同一套 C++ 业务逻辑、SQLite 数据结构和 `schemaVersion: 3` JSON 备份格式。当前移动端版本为 `0.4.1-beta.2`。目前已经完成：
 
 - Today、任务、大任务、花园自习室和设置五个手机端页面
 - 适合触控和窄屏的底部导航、纵向目标地图与响应式弹窗
@@ -89,7 +91,7 @@ TinyBloom 会记录每天的专注时长，并通过日历颜色深浅展示投�
 - Android / iOS 构建元数据和桌面端手机尺寸预览模式
 - 应用内检查 GitHub Release、更新公告与当前平台直接下载入口
 
-最新 Android ARM64 测试 APK 在 [GitHub Releases](https://github.com/stellablack528/TinyBloom-Personal-Planner/releases/tag/v0.4.1-beta.1) 提供下载。在桌面开发环境中设置 `TINYBLOOM_MOBILE_PREVIEW=1`，还可以用 `390 × 844` 的窗口预览移动端界面。自行构建 Android 安装包需要 Qt Android kit、Android SDK/NDK 和 JDK；iOS 安装包仍需要在 macOS 与 Xcode 环境中构建。
+最新 Android ARM64 测试 APK 在 [GitHub Releases](https://github.com/stellablack528/TinyBloom-Personal-Planner/releases/tag/v0.4.1-beta.2) 提供下载。在桌面开发环境中设置 `TINYBLOOM_MOBILE_PREVIEW=1`，还可以用 `390 × 844` 的窗口预览移动端界面。自行构建 Android 安装包需要 Qt Android kit、Android SDK/NDK 和 JDK；iOS 安装包仍需要在 macOS 与 Xcode 环境中构建。
 
 ## 📖 项目简介
 
@@ -176,7 +178,7 @@ TinyBloom Desktop 支持：
 
 ### Windows 桌面新功能
 
-以下功能已包含在 Windows v0.4.1 Beta 1 中。已安装的用户可以[从应用内检查更新](#已经安装了-tinybloom)。
+以下功能可在 Windows v0.4.1 Beta 2 中使用。已安装的用户可以[从应用内检查更新](#已经安装了-tinybloom)。
 
 - **专注结束提醒**。窗口在前台时显示应用内提示，切到别的应用、最小化或收进托盘时会发送 Windows 通知。开启「专注结束提示音」后，无论窗口是否在前台，倒计时结束都会播放一次选定的声音。可以单独关闭声音，继续接收视觉提醒。设置中可试听风铃和玻璃轻响，或导入本地 WAV / MP3 的前 5 秒作为提示音。 [内置声音来源](resources/sounds/CREDITS.txt)
 - **关闭时收起到托盘**。在「设置 → 偏好设置」开启后，点右上角 `×` 会把窗口收进时钟旁的通知区域，专注计时继续。右键点击小叶子，可选「打开 TinyBloom」恢复窗口，或选「退出 TinyBloom」结束程序并保存已累计的专注时长。

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(TinyBloom VERSION 0.4.1 LANGUAGES CXX)
-set(TINYBLOOM_RELEASE_VERSION "${PROJECT_VERSION}-beta.1")
+set(TINYBLOOM_RELEASE_VERSION "${PROJECT_VERSION}-beta.2")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -102,7 +102,7 @@ if(ANDROID)
         QT_ANDROID_APP_NAME "TinyBloom"
         QT_ANDROID_APP_ICON "@drawable/icon"
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/packaging/android"
-        QT_ANDROID_VERSION_CODE 40101
+        QT_ANDROID_VERSION_CODE 40102
         QT_ANDROID_VERSION_NAME "${TINYBLOOM_RELEASE_VERSION}"
         QT_ANDROID_MIN_SDK_VERSION 28
         QT_ANDROID_TARGET_SDK_VERSION 36
@@ -120,7 +120,7 @@ endif()
 
 if(WIN32)
     set(TINYBLOOM_DESKTOP_VERSION "${TINYBLOOM_RELEASE_VERSION}" CACHE STRING "Windows application version")
-    set(TINYBLOOM_DESKTOP_FILE_VERSION "0,4,1,10" CACHE STRING "Windows numeric file version")
+    set(TINYBLOOM_DESKTOP_FILE_VERSION "0,4,1,11" CACHE STRING "Windows numeric file version")
     configure_file(resources/DesktopVersion.h.in generated/DesktopVersion.h @ONLY)
     target_include_directories(TinyBloom PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
     set_property(SOURCE resources/tinybloom.rc APPEND PROPERTY OBJECT_DEPENDS
