@@ -1,9 +1,20 @@
 #include "TaskManager.h"
 
 #include <QDateTime>
+#include <QRegularExpression>
 #include <QSet>
 
 #include <algorithm>
+
+namespace {
+QDate parseTargetDate(const QString &date)
+{
+    static const QRegularExpression pattern(QStringLiteral(R"(\A([0-9]{4})-([0-9]{1,2})-([0-9]{1,2})\z)"));
+    const auto match = pattern.match(date);
+    if (!match.hasMatch()) return {};
+    return QDate(match.captured(1).toInt(), match.captured(2).toInt(), match.captured(3).toInt());
+}
+}
 
 TaskManager::TaskManager(DatabaseManager *database, QObject *parent)
     : QObject(parent), m_database(database)
@@ -102,17 +113,23 @@ bool TaskManager::updateTask(const qint64 id, const QString &title, const QStrin
     return true;
 }
 
+QString TaskManager::normalizedTargetDate(const QString &targetDate) const
+{
+    return parseTargetDate(targetDate.trimmed()).toString(Qt::ISODate);
+}
+
 bool TaskManager::createLongTermTask(const QString &title, const QString &description,
     const QString &targetDate)
 {
     if (!validate(title, description, 0)) return false;
-    const QString normalizedDate = targetDate.trimmed();
-    if (!normalizedDate.isEmpty() && !QDate::fromString(normalizedDate, Qt::ISODate).isValid())
-        return fail(tr("Use a valid target date in YYYY-MM-DD format."));
+    const QString dateText = targetDate.trimmed();
+    const QDate dueDate = parseTargetDate(dateText);
+    if (!dateText.isEmpty() && !dueDate.isValid())
+        return fail(tr("Enter a valid target date, such as 2027-4-21."));
     Task task;
     task.title = title.trimmed();
     task.description = description.trimmed();
-    task.dueDate = QDate::fromString(normalizedDate, Qt::ISODate);
+    task.dueDate = dueDate;
     task.estimatedMinutes = 0;
     task.longTerm = true;
     task.createdAt = task.updatedAt = QDateTime::currentDateTimeUtc();
@@ -126,15 +143,16 @@ bool TaskManager::updateLongTermTask(const qint64 id, const QString &title,
     const QString &description, const QString &targetDate)
 {
     if (!validate(title, description, 0)) return false;
-    const QString normalizedDate = targetDate.trimmed();
-    if (!normalizedDate.isEmpty() && !QDate::fromString(normalizedDate, Qt::ISODate).isValid())
-        return fail(tr("Use a valid target date in YYYY-MM-DD format."));
+    const QString dateText = targetDate.trimmed();
+    const QDate dueDate = parseTargetDate(dateText);
+    if (!dateText.isEmpty() && !dueDate.isValid())
+        return fail(tr("Enter a valid target date, such as 2027-4-21."));
     Task *task = findTask(id);
     if (!task || !task->longTerm) return fail(tr("This long-term task no longer exists."));
     Task updated = *task;
     updated.title = title.trimmed();
     updated.description = description.trimmed();
-    updated.dueDate = QDate::fromString(normalizedDate, Qt::ISODate);
+    updated.dueDate = dueDate;
     updated.updatedAt = QDateTime::currentDateTimeUtc();
     if (!m_database->updateTask(updated)) return fail(m_database->lastError());
     *task = updated;

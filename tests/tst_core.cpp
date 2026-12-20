@@ -43,6 +43,7 @@ private slots:
     void legacyDatabaseMigratesToGrowthSchema();
     void classificationSearchAndValidation();
     void incrementalTaskModelUpdates();
+    void longTermTargetDateInput();
     void longTermTaskMapPersistsAndCompletes();
     void completeUserJourney();
 
@@ -513,6 +514,31 @@ void CoreTests::incrementalTaskModelUpdates()
     QVERIFY(m_tasks->deleteTask(firstId));
     QCOMPARE(resetSpy.count(), 0);
     QCOMPARE(removedSpy.count(), 1);
+}
+
+void CoreTests::longTermTargetDateInput()
+{
+    const QString title = QStringLiteral("Build a portfolio");
+    const QString dueDateKey = QStringLiteral("dueDate");
+    QCOMPARE(m_tasks->normalizedTargetDate(QStringLiteral(" 2026-4-20 ")), QStringLiteral("2026-04-20"));
+    QCOMPARE(m_tasks->normalizedTargetDate(QStringLiteral("2028-2-9")), QStringLiteral("2028-02-09"));
+    QVERIFY(m_tasks->normalizedTargetDate(QStringLiteral("2027-2-29")).isEmpty());
+    QVERIFY(!m_tasks->createLongTermTask(title, {}, QStringLiteral("2027-2-29")));
+    QVERIFY(m_tasks->createLongTermTask(title, {}, QStringLiteral("2026-4-20")));
+    QCOMPARE(m_tasks->longTermTasks()->count(), 1);
+    const qint64 id = m_tasks->longTermTasks()->get(0).value(QStringLiteral("taskId")).toLongLong();
+    QCOMPARE(m_tasks->getTask(id).value(dueDateKey).toString(), QStringLiteral("2026-04-20"));
+
+    QVERIFY(m_tasks->updateLongTermTask(id, title, {}, QStringLiteral("2027-4-21")));
+    QVERIFY(!m_tasks->updateLongTermTask(id, title, {}, QStringLiteral("2027-4-31")));
+    m_tasks->reload();
+    QCOMPARE(m_tasks->getTask(id).value(dueDateKey).toString(), QStringLiteral("2027-04-21"));
+
+    QVERIFY(m_tasks->updateLongTermTask(id, title, {}, QStringLiteral("2028-02-29")));
+    QCOMPARE(m_tasks->getTask(id).value(dueDateKey).toString(), QStringLiteral("2028-02-29"));
+    QVERIFY(m_tasks->updateLongTermTask(id, title, {}, {}));
+    m_tasks->reload();
+    QVERIFY(m_tasks->getTask(id).value(dueDateKey).toString().isEmpty());
 }
 
 void CoreTests::longTermTaskMapPersistsAndCompletes()

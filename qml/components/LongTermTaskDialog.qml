@@ -7,13 +7,9 @@ Dialog {
     property QtObject theme
     property bool editing: false
     property var taskId: -1
-    readonly property bool targetDateValid: {
-        const value = targetDateField.text.trim()
-        if (value.length === 0) return true
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
-        const parsed = new Date(value + "T00:00:00")
-        return !isNaN(parsed.getTime()) && Qt.formatDate(parsed, "yyyy-MM-dd") === value
-    }
+    readonly property string normalizedTargetDate: taskManager.normalizedTargetDate(targetDateField.text)
+    readonly property bool targetDateValid: targetDateField.text.trim().length === 0 || normalizedTargetDate.length > 0
+    readonly property bool canSubmit: titleField.text.trim().length > 0 && targetDateValid
 
     modal: true
     anchors.centerIn: parent
@@ -22,6 +18,13 @@ Dialog {
     padding: 0
     closePolicy: Popup.CloseOnEscape
     background: Rectangle { radius: 18; color: theme.card; border.color: theme.border }
+
+    DatePickerPopup {
+        id: datePicker
+        theme: dialog.theme
+        focus: true
+        onDateSelected: value => targetDateField.text = Qt.formatDate(value, "yyyy-MM-dd")
+    }
 
     function openNew() {
         editing = false
@@ -46,6 +49,7 @@ Dialog {
     }
 
     function submit() {
+        if (!canSubmit) return
         const success = editing
             ? taskManager.updateLongTermTask(taskId, titleField.text, visionField.text, targetDateField.text)
             : taskManager.createLongTermTask(titleField.text, visionField.text, targetDateField.text)
@@ -55,24 +59,26 @@ Dialog {
     contentItem: ColumnLayout {
         anchors.fill: parent
         anchors.margins: dialog.width < 460 ? 16 : 26
-        spacing: 15
+        spacing: dialog.width < 460 ? 10 : 15
 
         RowLayout {
             Layout.fillWidth: true
             ColumnLayout {
+                Layout.fillWidth: true
                 spacing: 3
                 Text {
+                    Layout.fillWidth: true
                     text: dialog.editing ? qsTr("Edit long-term task") : qsTr("Create a long-term task")
                     color: theme.text; font.pixelSize: dialog.width < 460 ? 20 : 23; font.weight: Font.Bold
                     wrapMode: Text.WordWrap
                 }
                 Text {
+                    Layout.fillWidth: true
                     visible: dialog.width >= 440
                     text: qsTr("Turn a distant goal into a map you can act on.")
-                    color: theme.muted; font.pixelSize: 13
+                    color: theme.muted; font.pixelSize: 13; wrapMode: Text.WordWrap
                 }
             }
-            Item { Layout.fillWidth: true }
             RoundButton {
                 text: "×"; flat: true; font.pixelSize: 22
                 Accessible.name: qsTr("Close")
@@ -97,14 +103,30 @@ Dialog {
             }
         }
         Text { text: qsTr("Target date (optional)"); color: theme.text; font.pixelSize: 13; font.weight: Font.DemiBold }
-        AppTextField {
-            id: targetDateField; theme: dialog.theme; Layout.fillWidth: true
-            placeholderText: qsTr("YYYY-MM-DD"); maximumLength: 10
-            Accessible.name: qsTr("Target date")
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 8
+            AppTextField {
+                id: targetDateField
+                theme: dialog.theme
+                Layout.fillWidth: true
+                placeholderText: qsTr("Year-month-day")
+                Accessible.name: qsTr("Target date")
+                onAccepted: dialog.submit()
+            }
+            AppButton {
+                theme: dialog.theme
+                text: qsTr("Calendar")
+                primary: false
+                implicitHeight: targetDateField.implicitHeight
+                onClicked: datePicker.openFor(dialog.normalizedTargetDate)
+            }
         }
         Text {
             visible: !dialog.targetDateValid
-            text: qsTr("Use a valid date in YYYY-MM-DD format.")
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            text: qsTr("Enter a valid date, such as 2027-4-21.")
             color: theme.danger; font.pixelSize: 11
         }
         Item { Layout.fillHeight: true }
@@ -115,7 +137,7 @@ Dialog {
             AppButton {
                 theme: dialog.theme
                 text: dialog.editing ? qsTr("Save changes") : qsTr("Create map")
-                enabled: titleField.text.trim().length > 0 && dialog.targetDateValid
+                enabled: dialog.canSubmit
                 opacity: enabled ? 1 : 0.48
                 onClicked: dialog.submit()
             }

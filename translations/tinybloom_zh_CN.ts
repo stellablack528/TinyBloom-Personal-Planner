@@ -998,8 +998,8 @@
         <translation>目标日期（可选）</translation>
     </message>
     <message>
-        <location filename="../qml/components/LongTermTaskDialog.qml" line="102"/>
-        <source>YYYY-MM-DD</source>
+        <location filename="../qml/components/LongTermTaskDialog.qml" line="111"/>
+        <source>Year-month-day</source>
         <translation>年-月-日</translation>
     </message>
     <message>
@@ -1008,9 +1008,14 @@
         <translation>目标日期</translation>
     </message>
     <message>
-        <location filename="../qml/components/LongTermTaskDialog.qml" line="107"/>
-        <source>Use a valid date in YYYY-MM-DD format.</source>
-        <translation>请输入有效的日期，格式为 年-月-日。</translation>
+        <location filename="../qml/components/LongTermTaskDialog.qml" line="117"/>
+        <source>Calendar</source>
+        <translation>选日期</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LongTermTaskDialog.qml" line="127"/>
+        <source>Enter a valid date, such as 2027-4-21.</source>
+        <translation>请输入有效的日期，例如 2027-4-21。</translation>
     </message>
     <message>
         <location filename="../qml/components/LongTermTaskDialog.qml" line="114"/>
@@ -1836,10 +1841,10 @@ Real Progress.</source>
         <translation>此任务已不存在。</translation>
     </message>
     <message>
-        <location filename="../src/managers/TaskManager.cpp" line="111"/>
-        <location filename="../src/managers/TaskManager.cpp" line="131"/>
-        <source>Use a valid target date in YYYY-MM-DD format.</source>
-        <translation>请输入有效的目标日期，格式为年-月-日。</translation>
+        <location filename="../src/managers/TaskManager.cpp" line="128"/>
+        <location filename="../src/managers/TaskManager.cpp" line="149"/>
+        <source>Enter a valid target date, such as 2027-4-21.</source>
+        <translation>请输入有效的目标日期，例如 2027-4-21。</translation>
     </message>
     <message>
         <location filename="../src/managers/TaskManager.cpp" line="133"/>

@@ -129,7 +129,12 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 3
-                    Text { text: qsTr("Long-term Tasks"); color: theme.text; font.pixelSize: 25; font.weight: Font.Bold }
+                    Text {
+                        Layout.fillWidth: true
+                        text: qsTr("Long-term Tasks")
+                        color: theme.text; font.pixelSize: 25; font.weight: Font.Bold
+                        wrapMode: Text.WordWrap
+                    }
                     Text {
                         Layout.fillWidth: true
                         text: qsTr("See the whole path, then take the next small step.")

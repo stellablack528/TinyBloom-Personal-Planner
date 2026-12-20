@@ -39,6 +39,7 @@ public:
         const QString &category = {});
     Q_INVOKABLE bool updateTask(qint64 id, const QString &title, const QString &description,
         const QString &dueDate, int priority, int estimatedMinutes, const QString &category);
+    Q_INVOKABLE QString normalizedTargetDate(const QString &targetDate) const;
     Q_INVOKABLE bool createLongTermTask(const QString &title, const QString &description = {},
         const QString &targetDate = {});
     Q_INVOKABLE bool updateLongTermTask(qint64 id, const QString &title,
